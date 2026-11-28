@@ -1,12 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
-- If a game update breaks part of the mod, only that part turns off and the rest keeps working: every portal glowing as if linked, other players' icons moving quickly after they teleport, and the portal keys not also triggering other mods' bindings can each turn off while the portal list still works. The log says which part is off, in one line. If the portal list itself breaks, the whole mod turns off cleanly instead of throwing errors.
-- New `DisabledFeatures` setting under `[Debug]`, for testing: turns parts of the mod off by name.
+- First stable release.
 - The portal search box clears with the red cross at the end of the box.
-- Every keybind is now a key plus an optional modifier (`None`, `Shift`, `Ctrl` or `Alt`), both picked from a list in the config, so combos like Shift + B can be bound without typing them. Settings saved by an older version carry over.
-- With `debugmode` on, this mod's key combos no longer also do what their key does in debug mode, such as Ctrl+Z also toggling flying. A key on its own still does both.
+- **Key combos:** every keybind is now a key plus an optional `Modifier` (`None`, `Shift`, `Ctrl` or `Alt`), both picked from a list in the config, so combos like Shift + B can be bound. Settings from older versions carry over.
+- With `debugmode` on, the mod's key combos no longer also trigger the game's debug keys, such as Ctrl+Z toggling flying.
+- **Safer after game updates:** if an update breaks part of the mod (such as every portal glowing as linked, or other players' icons catching up after they teleport), only that part turns off and the log says which, in one line; the portal list still works. If the portal list itself breaks, the whole mod turns off cleanly instead of throwing errors.
+- **Debug setting:** the new `DisabledFeatures` setting under `[Debug]` turns parts of the mod off by name, for testing.
 - Updated Jotunn to 2.30.3.
 
 ## 0.7.1
