@@ -8,6 +8,7 @@ using Jotunn;
 using Jotunn.Utils;
 
 using PortalNetwork.Core;
+using PortalNetwork.Map;
 using PortalNetwork.Network;
 
 using UnityEngine;
@@ -139,6 +140,7 @@ public class PortalNetworkPlugin : BaseUnityPlugin
             new ConfigDescription(
                 "Thickness of the ring around favourite portals' icons, as a fraction of the ring's size (0.5 = a filled circle).",
                 new AcceptableValueRange<float>(0.01f, 0.5f)));
+        _favouriteRingThickness.SettingChanged += (_, _) => PortalPinStyle.RedrawRing();
         _harmony = new Harmony(PluginGuid);
         if (!SafePatcher.PatchAll(_harmony, Config, Logger))
         {
@@ -147,10 +149,13 @@ public class PortalNetworkPlugin : BaseUnityPlugin
 
         PortalNetworkLocalization.Register();
         PortalNetworkRpc.Register();
+
+        ConfigReload.Watch(this, Logger);
     }
 
     private void OnDestroy()
     {
+        ConfigReload.Stop();
         _harmony?.UnpatchSelf();
     }
 }
