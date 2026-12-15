@@ -8,18 +8,19 @@ using Jotunn;
 using Jotunn.Utils;
 
 using PortalNetwork.Core;
+using PortalNetwork.Map;
 using PortalNetwork.Network;
 
 using UnityEngine;
 
 namespace PortalNetwork;
 
-[BepInPlugin(PluginGuid, PluginName, PluginVersion)]
+[BepInPlugin(PluginGUID, PluginName, PluginVersion)]
 [BepInDependency(Main.ModGuid)]
 [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Minor)]
 public class PortalNetworkPlugin : BaseUnityPlugin
 {
-    public const string PluginGuid = "javidahmed64592.portalnetwork";
+    public const string PluginGUID = "javidahmed64592.portalnetwork";
     public const string PluginName = "Portal Network";
     public const string PluginVersion = "1.0.1";
 
@@ -139,7 +140,8 @@ public class PortalNetworkPlugin : BaseUnityPlugin
             new ConfigDescription(
                 "Thickness of the ring around favourite portals' icons, as a fraction of the ring's size (0.5 = a filled circle).",
                 new AcceptableValueRange<float>(0.01f, 0.5f)));
-        _harmony = new Harmony(PluginGuid);
+        _favouriteRingThickness.SettingChanged += (_, _) => PortalPinStyle.RedrawRing();
+        _harmony = new Harmony(PluginGUID);
         if (!SafePatcher.PatchAll(_harmony, Config, Logger))
         {
             return;
@@ -147,10 +149,13 @@ public class PortalNetworkPlugin : BaseUnityPlugin
 
         PortalNetworkLocalization.Register();
         PortalNetworkRpc.Register();
+
+        ConfigReload.Watch(this, Logger);
     }
 
     private void OnDestroy()
     {
+        ConfigReload.Stop();
         _harmony?.UnpatchSelf();
     }
 }

@@ -144,6 +144,10 @@ internal static class PortalPinStyle
         {
             ring.gameObject.SetActive(favourite);
         }
+        if (favourite)
+        {
+            StyleRing((RectTransform)ring);
+        }
     }
 
     private static RectTransform CreateRing(Transform icon)
@@ -151,16 +155,44 @@ internal static class PortalPinStyle
         GameObject ring = new(RingName, typeof(RectTransform), typeof(Image));
         RectTransform rect = (RectTransform)ring.transform;
         rect.SetParent(icon, false);
-        rect.anchorMin = new Vector2(-RingMargin, -RingMargin);
-        rect.anchorMax = new Vector2(1f + RingMargin, 1f + RingMargin);
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
-
-        Image image = ring.GetComponent<Image>();
-        image.sprite = RingSprite();
-        image.color = FavouriteColor;
-        image.raycastTarget = false;
+        ring.GetComponent<Image>().raycastTarget = false;
+        StyleRing(rect);
         return rect;
+    }
+
+    /// <summary>Gives a ring the configured size, thickness and colour, so changes to the config show straight away.</summary>
+    private static void StyleRing(RectTransform rect)
+    {
+        Vector2 min = new(-RingMargin, -RingMargin);
+        if (rect.anchorMin != min)
+        {
+            rect.anchorMin = min;
+            rect.anchorMax = new Vector2(1f + RingMargin, 1f + RingMargin);
+        }
+
+        Image image = rect.GetComponent<Image>();
+        Sprite sprite = RingSprite();
+        if (image.sprite != sprite)
+        {
+            image.sprite = sprite;
+        }
+        if (image.color != FavouriteColor)
+        {
+            image.color = FavouriteColor;
+        }
+    }
+
+    /// <summary>Draws the ring again at its next use, after its thickness changed in the config.</summary>
+    internal static void RedrawRing()
+    {
+        if (_ringSprite != null)
+        {
+            Object.Destroy(_ringSprite.texture);
+            Object.Destroy(_ringSprite);
+            _ringSprite = null;
+        }
     }
 
     /// <summary>A white, antialiased ring touching the edges of a transparent square, drawn once at runtime.</summary>
