@@ -22,7 +22,7 @@ public class PortalNetworkPlugin : BaseUnityPlugin
 {
     public const string PluginGUID = "javidahmed64592.portalnetwork";
     public const string PluginName = "Portal Network";
-    public const string PluginVersion = "1.0.1";
+    public const string PluginVersion = "1.1.0";
 
     internal static ManualLogSource _log;
     internal static KeyBinding _toggleKey;

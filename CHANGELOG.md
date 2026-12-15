@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - **Settings apply live:** saving the config file applies the changes straight away, without a restart. The log lists the settings that changed.
 - Changing the favourite ring's size, thickness or colour in the config now redraws the rings already on the map.
