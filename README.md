@@ -8,7 +8,7 @@ Teleport to any portal through a map interface without tag linking.
 Search, group and rename portals, travel home or back with a key, and keep portals public or private.
 
 To open the portal interface, walk into any portal.
-To show/hide the portal icons on the map and minimap, open the map as normal and press `P` (configurable).
+To show/hide the portal icons on the map and minimap, open the map as normal and press `P` (configurable). Their size and colours are configurable too.
 
 ![PortalNetwork Example](https://github.com/javidahmed64592/Valheim-PortalNetwork/raw/main/images/game_screenshot_1.png)
 

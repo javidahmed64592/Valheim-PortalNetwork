@@ -91,9 +91,10 @@ internal static class PortalPinStyle
     }
 
     /// <summary>
-    /// The icon's size: normal, or pulsing while highlighted. Vanilla's own pulse (<c>m_animate</c>, used for pings) only
-    /// moves when the map redraws its pins, which it does when something on it moves, such as the player, and it never
-    /// puts the size back afterwards, so the pulse is done here every frame instead.
+    /// The icon's size: the configured one, or pulsing up from it while highlighted. Set every frame, so a new size in
+    /// the config shows straight away. Vanilla's own pulse (<c>m_animate</c>, used for pings) only moves when the map
+    /// redraws its pins, which it does when something on it moves, such as the player, and it never puts the size back
+    /// afterwards, so the pulse is done here instead.
     /// </summary>
     private static void SetSize(Minimap.PinData pin, bool pulsing)
     {
@@ -104,10 +105,7 @@ internal static class PortalPinStyle
         }
 
         float size = minimap.m_mode == Minimap.MapMode.Large ? minimap.m_pinSizeLarge : minimap.m_pinSizeSmall;
-        if (pin.m_doubleSize)
-        {
-            size *= 2f;
-        }
+        size *= PortalNetworkPlugin._portalIconSize.Value;
         if (pulsing)
         {
             float wave = (Mathf.Sin(Time.unscaledTime * PulsesPerSecond * 2f * Mathf.PI) + 1f) / 2f;

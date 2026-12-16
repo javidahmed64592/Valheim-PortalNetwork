@@ -70,7 +70,6 @@ internal static class PortalMapOverlay
 
             // save: false keeps these out of the character's saved map data.
             Minimap.PinData pin = minimap.AddPin(portal.Position, Minimap.PinType.Icon4, label, false, false);
-            pin.m_doubleSize = true;
             Pins.Add(pin);
             PortalIds.Add(portal.Id);
         }

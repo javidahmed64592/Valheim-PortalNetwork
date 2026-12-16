@@ -35,6 +35,7 @@ public class PortalNetworkPlugin : BaseUnityPlugin
     internal static ConfigEntry<bool> _groupByDistance;
     internal static ConfigEntry<float> _groupDistance;
     internal static ConfigEntry<float> _playerIconTeleportSeconds;
+    internal static ConfigEntry<float> _portalIconSize;
     internal static ConfigEntry<Color> _portalIconColour;
     internal static ConfigEntry<Color> _homeIconColour;
     internal static ConfigEntry<Color> _favouriteRingColour;
@@ -111,6 +112,13 @@ public class PortalNetworkPlugin : BaseUnityPlugin
             new ConfigDescription(
                 "Seconds another player's map icon takes to move to where they teleported, however far it is (0 = instant).",
                 new AcceptableValueRange<float>(0f, 30f)));
+        _portalIconSize = Config.Bind(
+            "Icons",
+            "PortalIconSize",
+            2f,
+            new ConfigDescription(
+                "Size of portal icons on the map and minimap, compared with the game's own map pins (1 = the same size, 2 = twice as big).",
+                new AcceptableValueRange<float>(0.5f, 3f)));
         _portalIconColour = Config.Bind(
             "Icons",
             "PortalIconColour",
