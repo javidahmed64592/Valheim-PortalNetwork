@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1
 
 - **Portal icon size:** the new `PortalIconSize` setting under `[Icons]` changes how big portal icons are on the map and minimap. 1 is the size of the game's own map pins; the default, 2, is the size they have always been. Favourite rings scale with them.
 
