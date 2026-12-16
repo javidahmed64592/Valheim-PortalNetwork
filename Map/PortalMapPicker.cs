@@ -184,9 +184,7 @@ internal static class PortalMapPicker
         }
 
         // save: false keeps these out of the character's saved map data.
-        Minimap.PinData pin = minimap.AddPin(portal.Position, Minimap.PinType.Icon4, label, false, false);
-        pin.m_doubleSize = true;
-        return pin;
+        return minimap.AddPin(portal.Position, Minimap.PinType.Icon4, label, false, false);
     }
 
     /// <summary>
